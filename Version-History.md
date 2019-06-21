@@ -1,0 +1,5 @@
+1.1.0
+* **Breaking** Extract moon calculations into seperate class.
+
+1.0.3
+* Fix a bug for locations in Scandinavian countries near the North Pole where there is polar day/night (the sun stays up or down for weeks at a time).
