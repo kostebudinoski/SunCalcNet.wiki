@@ -1,5 +1,5 @@
 **1.1.1**
-* Add height to getTimes as optional parameter.
+* Add height to GetSunPhases method as optional parameter.
     Resolves: [mourner/suncalc#104](https://github.com/mourner/suncalc/issues/104)
 
 **1.1.0**
