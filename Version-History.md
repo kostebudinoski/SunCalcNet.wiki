@@ -1,5 +1,9 @@
-1.1.0
+**1.1.1**
+* Add height to getTimes as optional parameter.
+    Resolves: https://github.com/mourner/suncalc/issues/104
+
+**1.1.0**
 * **Breaking** Extract moon calculations into seperate class.
 
-1.0.3
+**1.0.3**
 * Fix a bug for locations in Scandinavian countries near the North Pole where there is polar day/night (the sun stays up or down for weeks at a time).
