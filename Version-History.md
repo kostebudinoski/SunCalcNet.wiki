@@ -1,4 +1,4 @@
-**1.1.2**
+**1.1.3**
 * Fix setting time on the moon get times method.
 
 **1.1.1**
