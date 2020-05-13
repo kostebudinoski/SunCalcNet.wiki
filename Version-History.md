@@ -1,3 +1,6 @@
+**1.1.2**
+* Fix setting time on the moon get times method.
+
 **1.1.1**
 * Add height to GetSunPhases method as optional parameter.
     Resolves: [mourner/suncalc#104](https://github.com/mourner/suncalc/issues/104)
