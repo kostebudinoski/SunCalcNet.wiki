@@ -1,3 +1,6 @@
+**1.1.4**
+* Updated DateTimeOffset input parameters to DateTime.
+
 **1.1.3**
 * Fix setting time on the moon get times method.
 
