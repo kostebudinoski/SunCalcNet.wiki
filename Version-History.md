@@ -1,3 +1,6 @@
+**1.2.0**
+* Targeting net5.0
+
 **1.1.4**
 * Update DateTimeOffset input parameters to DateTime.
 
