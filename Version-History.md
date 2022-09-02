@@ -1,3 +1,6 @@
+**1.2.1**
+* Targeting net6.0
+
 **1.2.0**
 * Targeting net5.0
 
