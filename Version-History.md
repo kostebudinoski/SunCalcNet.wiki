@@ -1,3 +1,7 @@
+**1.2.3**
+* Targeting net8.0
+* Adds IEquatable interface to SunPhaseName class enabling direct object equality comparison.
+
 **1.2.2**
 * Targeting net7.0
 
