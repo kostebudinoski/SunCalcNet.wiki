@@ -1,3 +1,14 @@
+**2.0.0**
+* Ported the SunCalc JS v2.0.0 (https://github.com/mourner/suncalc/releases/tag/v2.0.0) precision rewrite - 5×–150× more accurate, matching timeanddate.com / U.S. Naval Observatory (#59 (https://github.com/kostebudinoski/SunCalcNet/issues/59)).
+* Breaking: all calculated values change (they are now far more accurate); the public API, radians, and south-based azimuth are unchanged, so existing code compiles and runs without modification.
+* Improved sun position accuracy via the full Meeus ch. 25 model, ΔT/Terrestrial-Time handling, and refraction-corrected altitude (#64 (https://github.com/kostebudinoski/SunCalcNet/issues/64)).
+* Improved sun rise/set/twilight accuracy with Newton-refined solar transit and independently solved rise/set times (#65 (https://github.com/kostebudinoski/SunCalcNet/issues/65)).
+* Improved moon position accuracy using the truncated ELP-2000/82 series plus geocentric parallax; moon distance error drops from ~3500 km to ~20 km (#66 (https://github.com/kostebudinoski/SunCalcNet/issues/66)).
+* Improved moon illumination accuracy (#67 (https://github.com/kostebudinoski/SunCalcNet/issues/67)).
+* Improved moon rise/set accuracy with upper-limb horizon height and Newton refinement (#68 (https://github.com/kostebudinoski/SunCalcNet/issues/68)).
+* Added Waxing flag to MoonIllumination (#69 (https://github.com/kostebudinoski/SunCalcNet/issues/69)).
+* Added support for custom sun phase angles via a new GetSunPhases overload, SunPhaseAngle.Default, and SunPhaseName.Custom (#70 (https://github.com/kostebudinoski/SunCalcNet/issues/70)).
+
 **1.2.3**
 * Targeting net8.0
 * Adds IEquatable interface to SunPhaseName class enabling direct object equality comparison.
