@@ -1,3 +1,9 @@
+**2.0.1**
+* Fixed GetMoonPhase reporting AlwaysDown on days the moon never sets: the no-crossing flag is now decided from the highest moon height sampled over the whole day. Port of SunCalc JS v2.0.1 (https://github.com/mourner/suncalc/releases/tag/v2.0.1).
+    Resolves: [mourner/suncalc#186](https://github.com/mourner/suncalc/issues/186)
+* Fixed GetSunPhases returning the previous day's events for longitudes just west of the antimeridian. Sun phases now come from the local solar day containing the given date; for early-morning inputs, pass a time near local noon. Port of SunCalc JS v2.0.2 (https://github.com/mourner/suncalc/releases/tag/v2.0.2).
+    Resolves: [mourner/suncalc#187](https://github.com/mourner/suncalc/issues/187)
+
 **2.0.0**
 * Ported the SunCalc JS v2.0.0 (https://github.com/mourner/suncalc/releases/tag/v2.0.0) precision rewrite - 5×–150× more accurate, matching timeanddate.com / U.S. Naval Observatory (#59 (https://github.com/kostebudinoski/SunCalcNet/issues/59)).
 * Breaking: all calculated values change (they are now far more accurate); the public API, radians, and south-based azimuth are unchanged, so existing code compiles and runs without modification.
