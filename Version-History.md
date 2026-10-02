@@ -1,3 +1,14 @@
+**3.0.0**
+* **Breaking:** GetSunPhases and GetMoonPhase now take a DateTimeOffset and return the observer's local calendar day at that date's own UTC offset, whatever its time of day. Every returned time comes back at the same offset, so no manual conversion is needed. Port of SunCalc JS v2.1.0 (https://github.com/mourner/suncalc/releases/tag/v2.1.0) day handling.
+    Resolves: [mourner/suncalc#189](https://github.com/mourner/suncalc/issues/189), [mourner/suncalc#149](https://github.com/mourner/suncalc/issues/149), [mourner/suncalc#174](https://github.com/mourner/suncalc/issues/174)
+* **Breaking:** SunPhase.PhaseTime and MoonPhase.Rise, Set, Transit and LowerTransit are now DateTimeOffset. Calls passing a DateTime to GetSunPhases or GetMoonPhase no longer compile (CS0619) and point to the migration guide: [Migrating to 3.0](https://github.com/kostebudinoski/SunCalcNet/wiki/Migrating-to-3.0).
+* Added TimeZoneInfo overloads of GetSunPhases and GetMoonPhase that handle daylight saving days correctly: they cover the whole 23 or 25 hour local day and report each time at the zone's offset at that moment.
+* Added moon Transit and LowerTransit (highest and lowest point of the moon) to MoonPhase, reported even when the moon is below the horizon. Port of SunCalc JS v2.1.0 (https://github.com/mourner/suncalc/releases/tag/v2.1.0).
+    Resolves: [mourner/suncalc#72](https://github.com/mourner/suncalc/issues/72)
+* GetMoonPhase now scans the full local day, including evening moonrises west of Greenwich that the UTC-day scan used to miss.
+* GetSunPosition, GetMoonPosition and GetMoonIllumination now take a DateTimeOffset; existing DateTime arguments still compile and give the same results.
+* Added the Sky Almanac demo, a Blazor WebAssembly sample that runs the library in the browser: https://kostebudinoski.dev/SunCalcNet/
+
 **2.0.1**
 * Fixed GetMoonPhase reporting AlwaysDown on days the moon never sets: the no-crossing flag is now decided from the highest moon height sampled over the whole day. Port of SunCalc JS v2.0.1 (https://github.com/mourner/suncalc/releases/tag/v2.0.1).
     Resolves: [mourner/suncalc#186](https://github.com/mourner/suncalc/issues/186)
