@@ -1,3 +1,7 @@
+**3.0.1**
+* Fixed MoonIllumination.Phase and Waxing near new and full moon: the phase was timed by right ascension and could pass 0 / 0.5 up to about 3 hours away from the real new or full moon. It is now derived from the Moon–Sun difference in ecliptic longitude, so 0, 0.25, 0.5 and 0.75 match the USNO phase times (mean 0.55 min, max 1.83 min over 148 phases from 2000 to 2050), and Waxing flips exactly at the full moon. Fraction and Angle are unchanged. Port of SunCalc JS v2.1.1 (https://github.com/mourner/suncalc/releases/tag/v2.1.1).
+    Resolves: [mourner/suncalc#190](https://github.com/mourner/suncalc/issues/190)
+
 **3.0.0**
 * **Breaking:** GetSunPhases and GetMoonPhase now take a DateTimeOffset and return the observer's local calendar day at that date's own UTC offset, whatever its time of day. Every returned time comes back at the same offset, so no manual conversion is needed. Port of SunCalc JS v2.1.0 (https://github.com/mourner/suncalc/releases/tag/v2.1.0) day handling.
     Resolves: [mourner/suncalc#189](https://github.com/mourner/suncalc/issues/189), [mourner/suncalc#149](https://github.com/mourner/suncalc/issues/149), [mourner/suncalc#174](https://github.com/mourner/suncalc/issues/174)
