@@ -1,3 +1,8 @@
+**3.1.0**
+* Fixed GetSunPhases on days the sun only just reaches a phase angle. A twilight or night event could come back hours or even weeks away from its angle (London Night at −9° on 22 May 2026, Berlin Night End 8 days early, Nautical Dusk at 67°N 57 days later). Such events are now omitted when the sun doesn't cross the angle, and found to within a second when it does. Also fixed the sunrise or sunset that was missing on the first and last day of the midnight sun. Results on other days are unchanged. Port of the SunCalc JS fix (https://github.com/mourner/suncalc/commit/648041e34d5e3cd3590fbcb9885ed0d786b21b1b).
+    Resolves: [mourner/suncalc#191](https://github.com/mourner/suncalc/issues/191)
+* Added SunPhaseExtensions.FindTime(name), which returns when a phase occurs as a DateTimeOffset?, or null when it doesn't happen that day. It replaces the FirstOrDefault(...).Name is null check, since SunPhase is a struct and a missing phase otherwise comes back with a year-1 time.
+
 **3.0.1**
 * Fixed MoonIllumination.Phase and Waxing near new and full moon: the phase was timed by right ascension and could pass 0 / 0.5 up to about 3 hours away from the real new or full moon. It is now derived from the Moon–Sun difference in ecliptic longitude, so 0, 0.25, 0.5 and 0.75 match the USNO phase times (mean 0.55 min, max 1.83 min over 148 phases from 2000 to 2050), and Waxing flips exactly at the full moon. Fraction and Angle are unchanged. Port of SunCalc JS v2.1.1 (https://github.com/mourner/suncalc/releases/tag/v2.1.1).
     Resolves: [mourner/suncalc#190](https://github.com/mourner/suncalc/issues/190)
